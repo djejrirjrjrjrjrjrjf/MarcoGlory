@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Termux Web Console (Multi-Session + Files)</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🐧 Multi-Terminal</h1>
+    <div class="actions">
+      <button id="btn-view-term" class="view-btn active">💻 Terminal</button>
+      <button id="btn-view-files" class="view-btn">📁 Files</button>
+      <button id="btn-new-tab" style="background:#2563eb;">➕ New Terminal</button>
+      <button id="btn-import">📦 Import</button>
+    </div>
+  </header>
+
+  <div id="terminal-view">
+    <div id="tabs-container" class="tabs"></div>
+    <main>
+      <div id="console" class="console">Select or create a terminal to start...</div>
+      <form id="cmd-form" class="cmdbar" style="display:none;">
+        <span class="prompt">$</span>
+        <input id="cmd-input" type="text" autocomplete="off" placeholder="Type a command…" />
+        <button type="submit">Run</button>
+      </form>
+      <div id="status" class="status">Ready</div>
+    </main>
+  </div>
+
+  <div id="files-view" style="display:none;">
+    <div class="filemgr-toolbar">
+      <button id="fm-up">⬆ Up</button>
+      <button id="fm-refresh">🔄 Refresh</button>
+      <button id="fm-mkdir">➕ New Folder</button>
+      <button id="fm-upload">⬆ Upload</button>
+      <button id="fm-paste" disabled>📋 Paste</button>
+      <span id="fm-path" class="fm-path">/</span>
+      <label class="fm-hidden-toggle"><input type="checkbox" id="fm-show-hidden" /> Show hidden</label>
+    </div>
+    <div class="filemgr-body">
+      <div id="fm-list" class="fm-list"></div>
+      <div id="fm-preview" class="fm-preview" style="display:none;">
+        <div class="fm-preview-head">
+          <span id="fm-preview-name"></span>
+          <button id="fm-preview-save">💾 Save</button>
+          <button id="fm-preview-close">✖ Close</button>
+        </div>
+        <textarea id="fm-preview-content" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <input type="file" id="fm-file-input" multiple style="display:none;" />
+    <div id="fm-clipboard-info" class="fm-clipboard-info"></div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

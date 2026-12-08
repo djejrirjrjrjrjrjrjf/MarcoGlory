@@ -1,0 +1,12 @@
+flask==3.0.3
+flask-cors==4.0.1
+pexpect==4.9.0
+urllib3
+requests
+httpx
+aiohttp
+pycryptodome
+protobuf
+protobuf-decoder
+google-play-scraper
+colorama
